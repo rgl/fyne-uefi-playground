@@ -48,3 +48,22 @@ popd
 rm -rf tmp
 popd
 ```
+
+TODO actually try with our example code.
+
+Build:
+
+```bash
+# see https://github.com/usbarmory/go-boot/tree/main/uefi#building-applications
+# see https://github.com/usbarmory/go-boot/blob/main/Makefile
+unset GOPATH GOROOT
+export TAMAGO="/opt/tamago-go/bin/go"
+IMAGE_BASE=10000000
+TEXT_START=$((16#$IMAGE_BASE + 16#10000))
+GOOS=tamago \
+GOARCH=amd64 \
+$TAMAGO build \
+    -tags linkcpuinit,linkramsize,linkramstart,linkprintk,no_animations,release \
+    -trimpath \
+    -ldflags "-s -w -E cpuinit -T $TEXT_START -R 0x1000"
+```
